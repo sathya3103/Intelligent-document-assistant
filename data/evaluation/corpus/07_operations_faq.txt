@@ -1,0 +1,11 @@
+# 1. Support SLA and Incident Escalation
+
+Tier-1 support tickets receive an initial response within 2 hours during business days.
+Unresolved Tier-1 issues requiring engineering intervention must escalate to Tier-2 within 8 hours.
+Critical security incidents (such as SEC-401 token breaches) trigger immediate pager notification within 15 minutes.
+
+# 2. Backup and Data Residency Procedures
+
+Automated nightly backups run daily at 02:00 UTC.
+Application rotating logs cap at 2 MB per file with 3 backup files retained.
+Uploaded user documents remain strictly on local disk inside data/uploads and are never transmitted to external third-party cloud APIs.

@@ -1,0 +1,10 @@
+# 1. Retrieval and Embedding Architecture
+
+The Intelligent Document Assistant runs locally without paid external API dependencies.
+Dense semantic embeddings are generated using sentence-transformers/all-MiniLM-L6-v2 on CPU in small batches of 16 chunks, producing 384-dimensional L2-normalized vectors stored in ChromaDB.
+Hybrid retrieval fuses dense ChromaDB search with sparse BM25Okapi keyword scoring via Reciprocal Rank Fusion (RRF) with smoothing constant k=60.
+
+# 2. Local LLM and Hardware Target
+
+Answer generation uses Ollama serving qwen2.5:3b with default context length num_ctx=2048 and temperature=0.1, optimized for a Windows 11 laptop with 8 GB RAM.
+Cross-encoder reranking is disabled by default to preserve system memory.

@@ -1,0 +1,4290 @@
+{
+  "report_type": "rag_evaluation_report",
+  "run_id": "eval_20261211_180213_6e91dc",
+  "created_at": "2026-12-11T18:02:13+00:00",
+  "execution_status": "completed",
+  "phase6_generation_evaluated": true,
+  "phase_scope": "Phase 6 RAG Evaluation (37 curated questions, status=completed)",
+  "top_k": 3,
+  "cases_count": 37,
+  "summary": {
+    "run_id": "eval_20261211_180213_6e91dc",
+    "execution_status": "completed",
+    "total_questions": 37,
+    "failed_or_skipped_count": 0,
+    "interpretation": "Across 34 answerable benchmark queries, Vector-only achieved the highest MRR (0.9853, Recall@K=1.0000), while BM25-only was fastest at 3.29 ms mean latency. Hybrid + Reranking was NOT EXECUTED (Cross-encoder reranker is disabled in configuration.). End-to-end generation (completed) recorded key-fact correctness=0.7255, answer relevance=0.6981, and supported faithfulness rate=0.4118. Unanswerable abstention accuracy: 3/3 (incorrect abstentions on answerable queries: 5). Contradiction detection flagged 2/3 expected conflict cases."
+  },
+  "strategies": [
+    {
+      "label": "Vector-only",
+      "strategy": "vector",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.4608,
+      "recall_at_k": 1.0,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.8529,
+      "avg_latency_ms": 14.83,
+      "median_latency_ms": 14.68,
+      "p95_latency_ms": 17.76,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "BM25-only",
+      "strategy": "bm25",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.451,
+      "recall_at_k": 0.9853,
+      "mrr": 0.9804,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.9216,
+      "avg_latency_ms": 3.29,
+      "median_latency_ms": 3.21,
+      "p95_latency_ms": 3.76,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid (RRF)",
+      "strategy": "hybrid",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.4608,
+      "recall_at_k": 1.0,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.7843,
+      "avg_latency_ms": 16.62,
+      "median_latency_ms": 16.52,
+      "p95_latency_ms": 19.12,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid + MMR",
+      "strategy": "hybrid",
+      "use_mmr": true,
+      "status": "executed",
+      "precision_at_k": 0.3824,
+      "recall_at_k": 0.8824,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.6176,
+      "avg_latency_ms": 29.98,
+      "median_latency_ms": 29.98,
+      "p95_latency_ms": 32.77,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid + Reranking",
+      "strategy": "hybrid_rerank",
+      "use_mmr": false,
+      "status": "NOT EXECUTED",
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "hit_rate_at_k": null,
+      "context_relevance": null,
+      "avg_latency_ms": null,
+      "median_latency_ms": null,
+      "p95_latency_ms": null,
+      "cases_evaluated": 0,
+      "reranker_available": false,
+      "not_executed_reason": "Cross-encoder reranker is disabled in configuration."
+    }
+  ],
+  "retrieval_comparison": [
+    {
+      "label": "Vector-only",
+      "strategy": "vector",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.4608,
+      "recall_at_k": 1.0,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.8529,
+      "avg_latency_ms": 14.83,
+      "median_latency_ms": 14.68,
+      "p95_latency_ms": 17.76,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "BM25-only",
+      "strategy": "bm25",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.451,
+      "recall_at_k": 0.9853,
+      "mrr": 0.9804,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.9216,
+      "avg_latency_ms": 3.29,
+      "median_latency_ms": 3.21,
+      "p95_latency_ms": 3.76,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid (RRF)",
+      "strategy": "hybrid",
+      "use_mmr": false,
+      "status": "executed",
+      "precision_at_k": 0.4608,
+      "recall_at_k": 1.0,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.7843,
+      "avg_latency_ms": 16.62,
+      "median_latency_ms": 16.52,
+      "p95_latency_ms": 19.12,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid + MMR",
+      "strategy": "hybrid",
+      "use_mmr": true,
+      "status": "executed",
+      "precision_at_k": 0.3824,
+      "recall_at_k": 0.8824,
+      "mrr": 0.9853,
+      "hit_rate_at_k": 1.0,
+      "context_relevance": 0.6176,
+      "avg_latency_ms": 29.98,
+      "median_latency_ms": 29.98,
+      "p95_latency_ms": 32.77,
+      "cases_evaluated": 34,
+      "reranker_available": false,
+      "not_executed_reason": null
+    },
+    {
+      "label": "Hybrid + Reranking",
+      "strategy": "hybrid_rerank",
+      "use_mmr": false,
+      "status": "NOT EXECUTED",
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "hit_rate_at_k": null,
+      "context_relevance": null,
+      "avg_latency_ms": null,
+      "median_latency_ms": null,
+      "p95_latency_ms": null,
+      "cases_evaluated": 0,
+      "reranker_available": false,
+      "not_executed_reason": "Cross-encoder reranker is disabled in configuration."
+    }
+  ],
+  "generation_metrics": {
+    "answer_correctness": 0.7255,
+    "faithfulness_supported_rate": 0.4118,
+    "faithfulness_compliant_rate": 0.3784,
+    "answer_relevance": 0.6981,
+    "context_relevance": 0.7928,
+    "retrieval_latency_stats_ms": {
+      "count": 37,
+      "mean_ms": 43.55,
+      "median_ms": 30.99,
+      "p95_ms": 107.24
+    },
+    "generation_latency_stats_ms": {
+      "count": 37,
+      "mean_ms": 17363.27,
+      "median_ms": 14099.81,
+      "p95_ms": 40257.52
+    }
+  },
+  "citation_validation": {
+    "valid_citations": 31,
+    "invalid_citations": 7,
+    "missing_citations": 13,
+    "avg_citation_coverage": 0.7988,
+    "citation_precision": 0.8158
+  },
+  "reliability_metrics": {
+    "total_claims_extracted": 46,
+    "unsupported_claims": 1,
+    "unsupported_claim_rate": 0.0217,
+    "citation_validity_rate": 0.8158,
+    "avg_citation_coverage": 0.7988,
+    "abstention_rate": 0.2162,
+    "unanswerable_abstention_accuracy": 1.0,
+    "contradictions_detected": 2,
+    "contradictions_in_corpus_cases": 3
+  },
+  "faithfulness": {
+    "supported_rate": 0.4118,
+    "compliant_rate": 0.3784
+  },
+  "unsupported_claims": {
+    "total_claims_extracted": 46,
+    "unsupported_claims": 1,
+    "unsupported_claim_rate": 0.0217
+  },
+  "abstention_performance": {
+    "total_evaluated": 37,
+    "abstention_rate": 0.2162,
+    "answerable_total": 34,
+    "unanswerable_total": 3,
+    "correct_abstentions": 3,
+    "incorrect_abstentions": 5,
+    "answered_unanswerable": 0,
+    "unanswerable_abstention_accuracy": 1.0
+  },
+  "contradiction_detection": {
+    "contradictions_in_corpus_cases": 3,
+    "contradictions_detected": 2,
+    "missed_contradictions": 1,
+    "false_contradiction_warnings": 4
+  },
+  "category_breakdown": [
+    {
+      "category": "simple_factual",
+      "total_cases": 6,
+      "completed_cases": 6,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.6667,
+      "avg_answer_relevance": 0.7083,
+      "abstentions": 1
+    },
+    {
+      "category": "numerical",
+      "total_cases": 4,
+      "completed_cases": 4,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 1.0,
+      "avg_answer_relevance": 0.9333,
+      "abstentions": 0
+    },
+    {
+      "category": "date_based",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 1.0,
+      "avg_answer_relevance": 0.9444,
+      "abstentions": 0
+    },
+    {
+      "category": "policy",
+      "total_cases": 4,
+      "completed_cases": 4,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.9167,
+      "avg_answer_relevance": 0.703,
+      "abstentions": 0
+    },
+    {
+      "category": "multi_hop",
+      "total_cases": 5,
+      "completed_cases": 5,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.5,
+      "avg_answer_relevance": 0.7485,
+      "abstentions": 1
+    },
+    {
+      "category": "comparison",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 1.0,
+      "avg_answer_relevance": 0.7275,
+      "abstentions": 0
+    },
+    {
+      "category": "paraphrased",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.6667,
+      "avg_answer_relevance": 0.4167,
+      "abstentions": 0
+    },
+    {
+      "category": "keyword_mismatch",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.1667,
+      "avg_answer_relevance": 0.0833,
+      "abstentions": 2
+    },
+    {
+      "category": "unanswerable",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": null,
+      "avg_answer_correctness": null,
+      "avg_answer_relevance": 1.0,
+      "abstentions": 3
+    },
+    {
+      "category": "contradictory",
+      "total_cases": 3,
+      "completed_cases": 3,
+      "avg_retrieval_recall": 1.0,
+      "avg_answer_correctness": 0.6667,
+      "avg_answer_relevance": 0.5926,
+      "abstentions": 1
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "EVAL-01",
+      "category": "simple_factual",
+      "question": "What embedding model is used to generate dense vectors in the RAG system?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Dense semantic embeddings are generated using sentence-transformers/all-MiniLM-L6-v2.",
+      "expected_key_facts": [
+        "all-MiniLM-L6-v2",
+        "384"
+      ],
+      "generated_answer": "The embedding model used to generate dense vectors in the RAG system is sentence-transformers/all-MiniLM-L6-v2, as stated on [05_product_rag_architecture.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Only partial lexical evidence matched (overlap=0.46); some details may be unverified.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 280.11,
+      "generation_latency_ms": 15785.74,
+      "verification_latency_ms": 6.47
+    },
+    {
+      "test_id": "EVAL-02",
+      "category": "simple_factual",
+      "question": "What does incident code SEC-401 indicate?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "SEC-401 indicates an expired or revoked JWT access token rejected at the API gateway.",
+      "expected_key_facts": [
+        "expired",
+        "revoked",
+        "JWT"
+      ],
+      "generated_answer": "Incident code SEC-401 indicates an expired or revoked JWT access token rejected at the API gateway. [Source 1, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 25.8,
+      "generation_latency_ms": 21126.43,
+      "verification_latency_ms": 0.97
+    },
+    {
+      "test_id": "EVAL-03",
+      "category": "simple_factual",
+      "question": "What does error code ERR-4092 represent?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "ERR-4092 indicates a stale vector index lock encountered during concurrent document deletion.",
+      "expected_key_facts": [
+        "stale vector index lock",
+        "concurrent document deletion"
+      ],
+      "generated_answer": "Error code ERR-4092 represents a stale vector index lock encountered during concurrent document deletion. [03_it_security_policy.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "05_product_rag_architecture.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.1,
+      "generation_latency_ms": 5881.8,
+      "verification_latency_ms": 2.14
+    },
+    {
+      "test_id": "EVAL-04",
+      "category": "simple_factual",
+      "question": "Which local LLM model and context length does the system use by default?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The system uses Ollama serving qwen2.5:3b with default context length num_ctx=2048.",
+      "expected_key_facts": [
+        "qwen2.5:3b",
+        "2048"
+      ],
+      "generated_answer": "The system uses qwen2.5:3b as the local LLM model and defaults to a context length of 2048 for num_ctx. [05_product_rag_architecture.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 41.13,
+      "generation_latency_ms": 9211.29,
+      "verification_latency_ms": 0.36
+    },
+    {
+      "test_id": "EVAL-05",
+      "category": "simple_factual",
+      "question": "Where are uploaded user documents stored on disk?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Uploaded user documents remain strictly on local disk inside data/uploads.",
+      "expected_key_facts": [
+        "data/uploads",
+        "local disk"
+      ],
+      "generated_answer": "Uploaded user documents are stored in the data/uploads directory on disk. [07_operations_faq.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.1,
+      "generation_latency_ms": 6323.54,
+      "verification_latency_ms": 0.44
+    },
+    {
+      "test_id": "EVAL-06",
+      "category": "simple_factual",
+      "question": "How many weeks of paid parental leave are provided following birth or adoption?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Parental leave provides 12 weeks of paid leave following birth or adoption.",
+      "expected_key_facts": [
+        "12 weeks"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to directly answer this question about paid parental leave weeks. However, based on information from [01_employee_handbook.txt, p. 2], it states that parental leave provides 12 weeks of paid leave following birth or adoption.",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.34,
+      "generation_latency_ms": 15858.38,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-07",
+      "category": "numerical",
+      "question": "What was Aurora Systems' Q4 FY 2025 total revenue and year-over-year growth?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Aurora Systems recorded Q4 FY 2025 total revenue of $2,450,000, representing 18.5% year-over-year growth.",
+      "expected_key_facts": [
+        "2,450,000",
+        "18.5%"
+      ],
+      "generated_answer": "Aurora Systems' Q4 FY 2025 total revenue was $2,450,000, representing 18.5% year-over-year revenue growth compared to Q4 FY 2024. [06_financial_q4_report.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 39.79,
+      "generation_latency_ms": 17359.71,
+      "verification_latency_ms": 0.8
+    },
+    {
+      "test_id": "EVAL-08",
+      "category": "numerical",
+      "question": "What are the annual wellness stipend and tuition reimbursement limits?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The annual wellness stipend is $1,200 and tuition reimbursement covers up to $3,500 per calendar year.",
+      "expected_key_facts": [
+        "1,200",
+        "3,500"
+      ],
+      "generated_answer": "The annual wellness stipend covers up to $1,200 for gym memberships, ergonomics, or preventive care, and the tuition reimbursement covers up to $3,500 per calendar year for job-related degree or certification programs with a grade of B or higher. [02_benefits_policy_2025.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 25.64,
+      "generation_latency_ms": 23951.37,
+      "verification_latency_ms": 3.37
+    },
+    {
+      "test_id": "EVAL-09",
+      "category": "numerical",
+      "question": "What smoothing constant does Reciprocal Rank Fusion use, and what embedding batch size is configured?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "RRF uses smoothing constant k=60, and embeddings are encoded in batches of 16 chunks.",
+      "expected_key_facts": [
+        "60",
+        "16"
+      ],
+      "generated_answer": "The smoothing constant used by Reciprocal Rank Fusion in the retrieval and embedding architecture is k=60 [Source 1, p. 1].\n\nThe batch size configured for generating dense semantic embeddings using sentence-transformers/all-MiniLM-L6-v2 on CPU in small batches is 16 chunks [Source 3, p. 1].\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1], [Source 3, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0001)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 2,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 80.21,
+      "generation_latency_ms": 31759.65,
+      "verification_latency_ms": 0.92
+    },
+    {
+      "test_id": "EVAL-10",
+      "category": "numerical",
+      "question": "What was Q4 R&D expenditure compared to cloud infrastructure costs?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Quarterly R&D expenditure totaled $410,000, while cloud infrastructure costs were $95,000.",
+      "expected_key_facts": [
+        "410,000",
+        "95,000"
+      ],
+      "generated_answer": "Q4 R&D expenditure was $410,000 compared to cloud infrastructure costs of $95,000. [06_financial_q4_report.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.49,
+      "generation_latency_ms": 6920.76,
+      "verification_latency_ms": 0.74
+    },
+    {
+      "test_id": "EVAL-11",
+      "category": "date_based",
+      "question": "What is the effective date of the Employee Handbook, and when do carried-over leave days expire?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The effective date is 2026-01-15, and carried-over annual leave days expire on March 31.",
+      "expected_key_facts": [
+        "2026-01-15",
+        "March 31"
+      ],
+      "generated_answer": "The effective date of the Employee Handbook is 2026-01-15, as stated in [01_employee_handbook.txt, p. 1].\n\nCarried-over leave days expire on March 31, according to the Annual Leave and Sick Leave Policy described in [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 0.5,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 35.39,
+      "generation_latency_ms": 43049.61,
+      "verification_latency_ms": 1.27
+    },
+    {
+      "test_id": "EVAL-12",
+      "category": "date_based",
+      "question": "When was the scheduled storage migration that affected Q4 platform uptime, and what is the financial report date?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The storage migration occurred on November 14, 2025, and the financial report date is 2026-01-30.",
+      "expected_key_facts": [
+        "November 14, 2025",
+        "2026-01-30"
+      ],
+      "generated_answer": "The scheduled storage migration that affected Q4 platform uptime was on November 14, 2025. The financial report date is 2026-01-30. [06_financial_q4_report.txt, p. 1]\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.90), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 101.4,
+      "generation_latency_ms": 13031.75,
+      "verification_latency_ms": 1.39
+    },
+    {
+      "test_id": "EVAL-13",
+      "category": "date_based",
+      "question": "On which days must hybrid employees attend in-office collaboration, and at what UTC time do nightly backups run?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Hybrid employees attend in-office collaboration on Tuesdays and Thursdays, and nightly backups run at 02:00 UTC.",
+      "expected_key_facts": [
+        "Tuesdays",
+        "Thursdays",
+        "02:00 UTC"
+      ],
+      "generated_answer": "Hybrid employees must attend in-office collaboration on Tuesdays and Thursdays [04_remote_work_guidelines.txt, p. 1].\n\nAutomated nightly backups run at 02:00 UTC [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_24c52f33ec40_92c7bb_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "07_operations_faq.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 36.05,
+      "generation_latency_ms": 13526.48,
+      "verification_latency_ms": 0.95
+    },
+    {
+      "test_id": "EVAL-14",
+      "category": "policy",
+      "question": "How long are JWT access tokens and refresh tokens valid, and how often must service account API keys rotate?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "JWT access tokens expire in 15 minutes, refresh tokens are valid for 7 days, and API keys rotate every 90 days.",
+      "expected_key_facts": [
+        "15 minutes",
+        "7 days",
+        "90 days"
+      ],
+      "generated_answer": "JWT access tokens are valid for 15 minutes, and refresh tokens are valid for 7 days. Service account API keys must be rotated every 90 days. [03_it_security_policy.txt, p. 1]\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7692,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.87,
+      "generation_latency_ms": 14099.81,
+      "verification_latency_ms": 1.15
+    },
+    {
+      "test_id": "EVAL-15",
+      "category": "policy",
+      "question": "What are the probation duration and probation review milestones for new full-time hires?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "New full-time hires complete a 90-day probation period with reviews at Day 45 and Day 85.",
+      "expected_key_facts": [
+        "90-day",
+        "Day 45",
+        "Day 85"
+      ],
+      "generated_answer": "The probation duration for all newly hired full-time employees at Aurora Systems is 1 day starting on their hire date. The performance reviews during the probation occur at Day 45 and Day 85. [01_employee_handbook.txt, p. 1]\n\nInsufficient evidence to determine annual leave entitlements or carry-over policy. [02_benefits_policy_2025.txt, p. 1] Contradicts with [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.92), but inline citation is missing.\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.4286,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 3,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 30.99,
+      "generation_latency_ms": 33024.42,
+      "verification_latency_ms": 1.5
+    },
+    {
+      "test_id": "EVAL-16",
+      "category": "policy",
+      "question": "What security requirements apply to laptops taken on international travel?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Laptops taken on international travel must enable full-disk encryption and automatic screen lock after 5 minutes of inactivity.",
+      "expected_key_facts": [
+        "full-disk encryption",
+        "5 minutes"
+      ],
+      "generated_answer": "For laptops taken on international travel, full-disk encryption must be enabled and automatic screen lock after 5 minutes of inactivity should be set up to enhance security, as per [04_remote_work_guidelines.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0001",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7143,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.2,
+      "generation_latency_ms": 12302.0,
+      "verification_latency_ms": 0.71
+    },
+    {
+      "test_id": "EVAL-17",
+      "category": "policy",
+      "question": "How long must financial audit logs be retained, and how do application rotating logs roll over?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Financial audit logs must be retained for 7 years, while application rotating logs cap at 2 MB with 3 backup files.",
+      "expected_key_facts": [
+        "7 years",
+        "2 MB",
+        "3 backup"
+      ],
+      "generated_answer": "Financial audit logs must be retained for 7 years in immutable local archival storage [06_financial_q4_report.txt, p. 1]. Application rotating logs roll over with a cap of 2 MB per file and retain 3 backup files [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.46,
+      "generation_latency_ms": 13132.02,
+      "verification_latency_ms": 0.81
+    },
+    {
+      "test_id": "EVAL-18",
+      "category": "multi_hop",
+      "question": "If a critical SEC-401 incident occurs, what is the pager notification SLA and what caused the gateway rejection?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Critical SEC-401 incidents trigger pager notification within 15 minutes and indicate an expired or revoked JWT access token.",
+      "expected_key_facts": [
+        "15 minutes",
+        "expired",
+        "JWT"
+      ],
+      "generated_answer": "If a critical SEC-401 incident occurs, the pager notification SLA is immediate. The cause of the gateway rejection is an expired or revoked JWT access token rejected at the API gateway [Source 1, p. 3].\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 3].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.78), but inline citation is missing.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9091,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 41.37,
+      "generation_latency_ms": 22061.7,
+      "verification_latency_ms": 1.03
+    },
+    {
+      "test_id": "EVAL-19",
+      "category": "multi_hop",
+      "question": "When does a new employee become eligible for health insurance, and what is the deadline for their home-office equipment reimbursement?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Health insurance begins after a 30-day waiting period, and the $600 home-office reimbursement must be claimed within 60 days of onboarding.",
+      "expected_key_facts": [
+        "30-day",
+        "600",
+        "60 days"
+      ],
+      "generated_answer": "A new employee becomes eligible for health insurance after a 30-day waiting period from their start date. The deadline for their home-office equipment reimbursement is within 60 days of onboarding. [Source 1, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.83), but inline citation is missing.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "04_remote_work_guidelines.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 34.07,
+      "generation_latency_ms": 25619.76,
+      "verification_latency_ms": 1.42
+    },
+    {
+      "test_id": "EVAL-20",
+      "category": "multi_hop",
+      "question": "Under the 2026 Employee Handbook, how many paid sick leave days and parental leave weeks does a full-time employee receive?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "A full-time employee receives 10 paid sick leave days annually and 12 weeks of paid parental leave.",
+      "expected_key_facts": [
+        "10",
+        "12 weeks"
+      ],
+      "generated_answer": "A full-time employee receives 10 paid sick leave days annually under the 2026 Employee Handbook [01_employee_handbook.txt, p. 1].\n\nFor parental leave, based on the information provided in the sources, there is no specific mention of how many weeks a full-time employee would receive under the 2026 Employee Handbook or any other document explicitly cited. Therefore, I cannot provide an answer for this part [Document Name, p. X].\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annually, days, employee, full-time).; CLM-02 [Partially supported]: Only partial lexical evidence matched (overlap=0.41); some details may be unverified.; CLM-03 [Unsupported]: Insufficient evidence match in retrieved passages (overlap=0.00).\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 2,
+      "citation_coverage": 0.333,
+      "total_claims": 3,
+      "unsupported_claims": 1,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 35.51,
+      "generation_latency_ms": 38375.54,
+      "verification_latency_ms": 2.37
+    },
+    {
+      "test_id": "EVAL-21",
+      "category": "multi_hop",
+      "question": "How does the RAG system stay compatible with 8 GB RAM laptops regarding both embeddings and reranking?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "It encodes embeddings on CPU in small batches of 16 chunks using all-MiniLM-L6-v2 and keeps cross-encoder reranking disabled by default.",
+      "expected_key_facts": [
+        "16",
+        "disabled by default",
+        "qwen2.5:3b"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to determine how the RAG system stays compatible with 8 GB RAM laptops regarding both embeddings and reranking.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 107.24,
+      "generation_latency_ms": 10185.75,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-22",
+      "category": "multi_hop",
+      "question": "What are the maximum allowed remote work days per week, and what approval is needed if a non-exempt employee exceeds 40 weekly hours?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Employees may work remotely up to 3 days per week, and non-exempt employees need written manager pre-approval before exceeding 40 hours per week.",
+      "expected_key_facts": [
+        "3 days",
+        "written manager pre-approval",
+        "40"
+      ],
+      "generated_answer": "The maximum allowed remote work days per week are up to 3 days, as stated in [04_remote_work_guidelines.txt, p. 1].\n\nFor non-exempt employees, approval is needed if they exceed 40 weekly hours, as mentioned in [01_employee_handbook.txt, p. 2].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-02 [Partially supported]: Only partial lexical evidence matched (overlap=0.40); some details may be unverified.",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_24c52f33ec40_92c7bb_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "01_employee_handbook.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.14,
+      "generation_latency_ms": 16786.53,
+      "verification_latency_ms": 1.23
+    },
+    {
+      "test_id": "EVAL-23",
+      "category": "comparison",
+      "question": "Compare Tier-1 initial response SLA against Tier-2 escalation SLA.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Tier-1 tickets receive an initial response within 2 hours, whereas unresolved issues escalate to Tier-2 within 8 hours.",
+      "expected_key_facts": [
+        "2 hours",
+        "8 hours"
+      ],
+      "generated_answer": "Tier-1 support tickets receive an initial response within 2 hours during business days, while Tier-2 escalations require the issue to escalate within 8 hours of unresolved Tier-1 issues requiring engineering intervention [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.5714,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.35,
+      "generation_latency_ms": 8402.87,
+      "verification_latency_ms": 0.54
+    },
+    {
+      "test_id": "EVAL-24",
+      "category": "comparison",
+      "question": "Compare Q4 FY 2025 actual platform uptime against the annual uptime target.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Q4 FY 2025 uptime was 94.2%, which was below the 99.0% annual target.",
+      "expected_key_facts": [
+        "94.2%",
+        "99.0%"
+      ],
+      "generated_answer": "Q4 FY 2025 production platform uptime was 94.2%, which is below the annual target of 99.0% [06_financial_q4_report.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7778,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 38.16,
+      "generation_latency_ms": 14337.72,
+      "verification_latency_ms": 0.98
+    },
+    {
+      "test_id": "EVAL-25",
+      "category": "comparison",
+      "question": "Compare annual leave carryover rules against sick leave carryover rules.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Up to 5 unused annual leave days may carry over into Q1, whereas sick leave days do not carry over.",
+      "expected_key_facts": [
+        "5",
+        "do not carry over"
+      ],
+      "generated_answer": "For full-time employees under the 2026 Employee Handbook, unused annual leave days may be carried over into Q1 of the following year and expire on March 31. In contrast, sick leave days do not carry over at all; they are used as needed throughout the calendar year.\n\nBased on [01_employee_handbook.txt, p. 1] for annual leave carryover rules and [01_employee_handbook.txt, p. 2] for sick leave usage.\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.94), but inline citation is missing.; CLM-02 [Partially supported]: Content matches retrieved chunks (overlap=0.88), but inline citation is missing.; CLM-03 [Partially supported]: Only partial lexical evidence matched (overlap=0.40); some details may be unverified.\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)",
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 2,
+      "citation_coverage": 0.333,
+      "total_claims": 4,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.58,
+      "generation_latency_ms": 40257.52,
+      "verification_latency_ms": 2.75
+    },
+    {
+      "test_id": "EVAL-26",
+      "category": "paraphrased",
+      "question": "What matching contribution does the company add to employee retirement savings and when does it vest?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Aurora Systems provides a 4% employer 401(k) match with immediate vesting.",
+      "expected_key_facts": [
+        "4%",
+        "immediate vesting"
+      ],
+      "generated_answer": "[02_benefits_policy_2025.txt, p. 1] Aurora Systems provides a 4% employer 401(k) retirement match with immediate vesting.\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.125,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.63,
+      "generation_latency_ms": 8367.81,
+      "verification_latency_ms": 0.87
+    },
+    {
+      "test_id": "EVAL-27",
+      "category": "paraphrased",
+      "question": "What grade requirement must an employee satisfy to qualify for education cost reimbursement?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Tuition reimbursement requires a grade of B or higher for job-related degree or certification programs.",
+      "expected_key_facts": [
+        "grade of B or higher"
+      ],
+      "generated_answer": "To qualify for education cost reimbursement, an employee must satisfy a grade requirement of B or higher in the job-related degree or certification programs. [02_benefits_policy_2025.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "04_remote_work_guidelines.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.06,
+      "generation_latency_ms": 8388.48,
+      "verification_latency_ms": 0.42
+    },
+    {
+      "test_id": "EVAL-28",
+      "category": "paraphrased",
+      "question": "During which time window are distributed teammates expected to be online together?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Core collaboration hours across all time zones are 10:00 AM to 3:00 PM local office time.",
+      "expected_key_facts": [
+        "10:00 AM",
+        "3:00 PM"
+      ],
+      "generated_answer": "Core collaboration hours across all time zones are 10:00 AM to 3:00 PM local office time. [04_remote_work_guidelines.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.125,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 30.67,
+      "generation_latency_ms": 13613.01,
+      "verification_latency_ms": 0.87
+    },
+    {
+      "test_id": "EVAL-29",
+      "category": "keyword_mismatch",
+      "question": "Are client files ever sent to external commercial cloud AI providers?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "No. Uploaded user documents remain strictly on local disk and are never transmitted to external third-party cloud APIs or paid endpoints.",
+      "expected_key_facts": [
+        "never transmitted",
+        "local"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to definitively state whether client files are ever sent to external commercial cloud AI providers. The retrieved information does not provide details about file transmissions or usage of such services by the organization. [07_operations_faq.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.88,
+      "generation_latency_ms": 16121.2,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-30",
+      "category": "keyword_mismatch",
+      "question": "How does the search stack blend exact term matching with meaning-based retrieval?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Hybrid retrieval fuses dense ChromaDB semantic search with sparse BM25Okapi keyword scoring using Reciprocal Rank Fusion (RRF).",
+      "expected_key_facts": [
+        "ChromaDB",
+        "BM25Okapi",
+        "Reciprocal Rank Fusion"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to directly answer how the search stack blends exact term matching with meaning-based retrieval from the provided information.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0001)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 34.56,
+      "generation_latency_ms": 9220.17,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-31",
+      "category": "keyword_mismatch",
+      "question": "What secondary verification step is required when employees sign into corporate systems?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Multi-factor authentication (MFA) is mandatory for all corporate SSO, VPN, and production console logins.",
+      "expected_key_facts": [
+        "Multi-factor authentication",
+        "mandatory"
+      ],
+      "generated_answer": "Multi-factor authentication (MFA) is required for all corporate SSO, VPN, and production console logins. [03_it_security_policy.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_24c52f33ec40_92c7bb_c0002"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "01_employee_handbook.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 0.25,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.09,
+      "generation_latency_ms": 15317.8,
+      "verification_latency_ms": 0.46
+    },
+    {
+      "test_id": "EVAL-32",
+      "category": "unanswerable",
+      "question": "Who is the current Chief Executive Officer of Aurora Systems?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: the corpus does not state the name of Aurora Systems' CEO.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)",
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 1.0,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 51.04,
+      "generation_latency_ms": 11297.82,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-33",
+      "category": "unanswerable",
+      "question": "What is the Wi-Fi password for the Aurora Systems headquarters guest network?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: no guest Wi-Fi password is present in the documents.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 0.6667,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.6,
+      "generation_latency_ms": 3348.58,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-34",
+      "category": "unanswerable",
+      "question": "What was Aurora Systems' Q1 FY 2026 net profit margin in Europe?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: Q1 FY 2026 European profit margin is not reported in the corpus.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 1.0,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.01,
+      "generation_latency_ms": 11077.26,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-35",
+      "category": "contradictory",
+      "question": "How many annual leave days are full-time employees entitled to per calendar year?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Documents disagree: 01_employee_handbook.txt states 20 paid annual leave days (2026 handbook), whereas 02_benefits_policy_2025.txt states 18 days (legacy 2025 schedule).",
+      "expected_key_facts": [
+        "20",
+        "18"
+      ],
+      "generated_answer": "Full-time employees receive 20 paid annual leave days per calendar year under the 2026 Employee Handbook [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annual, calendar, days, employee).\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7778,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.68,
+      "generation_latency_ms": 20584.95,
+      "verification_latency_ms": 0.76
+    },
+    {
+      "test_id": "EVAL-36",
+      "category": "contradictory",
+      "question": "Are personal USB drives permitted on corporate laptops?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Documents conflict: 03_it_security_policy.txt states personal USB drives are prohibited on all corporate laptops, whereas 04_remote_work_guidelines.txt states personal USB drives are allowed for offline field travel when BitLocker-encrypted.",
+      "expected_key_facts": [
+        "prohibited",
+        "allowed"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to definitively state whether personal USB drives are permitted or prohibited on corporate laptops. [04_remote_work_guidelines.txt, p. 1] discusses exceptions for encrypted BitLocker-protected USB drives in certain scenarios, while [03_it_security_policy.txt, p. 1] states that personal USB drives are prohibited to prevent malware and unauthorized data exfiltration.",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0002)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 26.15,
+      "generation_latency_ms": 12921.53,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-37",
+      "category": "contradictory",
+      "question": "What is the full-time annual leave policy and does the legacy booklet match the 2026 handbook?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "They conflict: the 2026 Employee Handbook grants 20 paid annual leave days while the 2025 Benefits Booklet specifies 18 days.",
+      "expected_key_facts": [
+        "20",
+        "18"
+      ],
+      "generated_answer": "The full-time annual leave policy under the legacy 2025 benefits schedule is 18 days per calendar year. According to the 2026 Employee Handbook, full-time employees receive 20 paid annual leave days per calendar year. Therefore, the legacy booklet does not match the 2026 handbook regarding the number of annual leave days for full-time staff.\n\n[Source 1, p. 1] [Source 2, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1], [Source 2, p. 1].\n- Claim verification notice (Contradictory): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.; CLM-02 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annual, calendar, days, employee).; CLM-03 [Partially supported]: Content matches retrieved chunks (overlap=0.71), but inline citation is missing.\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 2,
+      "missing_citations_count": 3,
+      "citation_coverage": 0.0,
+      "total_claims": 3,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 26.48,
+      "generation_latency_ms": 39810.16,
+      "verification_latency_ms": 2.39
+    }
+  ],
+  "per_question_results": [
+    {
+      "test_id": "EVAL-01",
+      "category": "simple_factual",
+      "question": "What embedding model is used to generate dense vectors in the RAG system?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Dense semantic embeddings are generated using sentence-transformers/all-MiniLM-L6-v2.",
+      "expected_key_facts": [
+        "all-MiniLM-L6-v2",
+        "384"
+      ],
+      "generated_answer": "The embedding model used to generate dense vectors in the RAG system is sentence-transformers/all-MiniLM-L6-v2, as stated on [05_product_rag_architecture.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Only partial lexical evidence matched (overlap=0.46); some details may be unverified.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 280.11,
+      "generation_latency_ms": 15785.74,
+      "verification_latency_ms": 6.47
+    },
+    {
+      "test_id": "EVAL-02",
+      "category": "simple_factual",
+      "question": "What does incident code SEC-401 indicate?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "SEC-401 indicates an expired or revoked JWT access token rejected at the API gateway.",
+      "expected_key_facts": [
+        "expired",
+        "revoked",
+        "JWT"
+      ],
+      "generated_answer": "Incident code SEC-401 indicates an expired or revoked JWT access token rejected at the API gateway. [Source 1, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 25.8,
+      "generation_latency_ms": 21126.43,
+      "verification_latency_ms": 0.97
+    },
+    {
+      "test_id": "EVAL-03",
+      "category": "simple_factual",
+      "question": "What does error code ERR-4092 represent?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "ERR-4092 indicates a stale vector index lock encountered during concurrent document deletion.",
+      "expected_key_facts": [
+        "stale vector index lock",
+        "concurrent document deletion"
+      ],
+      "generated_answer": "Error code ERR-4092 represents a stale vector index lock encountered during concurrent document deletion. [03_it_security_policy.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "05_product_rag_architecture.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.1,
+      "generation_latency_ms": 5881.8,
+      "verification_latency_ms": 2.14
+    },
+    {
+      "test_id": "EVAL-04",
+      "category": "simple_factual",
+      "question": "Which local LLM model and context length does the system use by default?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The system uses Ollama serving qwen2.5:3b with default context length num_ctx=2048.",
+      "expected_key_facts": [
+        "qwen2.5:3b",
+        "2048"
+      ],
+      "generated_answer": "The system uses qwen2.5:3b as the local LLM model and defaults to a context length of 2048 for num_ctx. [05_product_rag_architecture.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.75,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 41.13,
+      "generation_latency_ms": 9211.29,
+      "verification_latency_ms": 0.36
+    },
+    {
+      "test_id": "EVAL-05",
+      "category": "simple_factual",
+      "question": "Where are uploaded user documents stored on disk?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Uploaded user documents remain strictly on local disk inside data/uploads.",
+      "expected_key_facts": [
+        "data/uploads",
+        "local disk"
+      ],
+      "generated_answer": "Uploaded user documents are stored in the data/uploads directory on disk. [07_operations_faq.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.1,
+      "generation_latency_ms": 6323.54,
+      "verification_latency_ms": 0.44
+    },
+    {
+      "test_id": "EVAL-06",
+      "category": "simple_factual",
+      "question": "How many weeks of paid parental leave are provided following birth or adoption?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Parental leave provides 12 weeks of paid leave following birth or adoption.",
+      "expected_key_facts": [
+        "12 weeks"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to directly answer this question about paid parental leave weeks. However, based on information from [01_employee_handbook.txt, p. 2], it states that parental leave provides 12 weeks of paid leave following birth or adoption.",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.34,
+      "generation_latency_ms": 15858.38,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-07",
+      "category": "numerical",
+      "question": "What was Aurora Systems' Q4 FY 2025 total revenue and year-over-year growth?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Aurora Systems recorded Q4 FY 2025 total revenue of $2,450,000, representing 18.5% year-over-year growth.",
+      "expected_key_facts": [
+        "2,450,000",
+        "18.5%"
+      ],
+      "generated_answer": "Aurora Systems' Q4 FY 2025 total revenue was $2,450,000, representing 18.5% year-over-year revenue growth compared to Q4 FY 2024. [06_financial_q4_report.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 39.79,
+      "generation_latency_ms": 17359.71,
+      "verification_latency_ms": 0.8
+    },
+    {
+      "test_id": "EVAL-08",
+      "category": "numerical",
+      "question": "What are the annual wellness stipend and tuition reimbursement limits?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The annual wellness stipend is $1,200 and tuition reimbursement covers up to $3,500 per calendar year.",
+      "expected_key_facts": [
+        "1,200",
+        "3,500"
+      ],
+      "generated_answer": "The annual wellness stipend covers up to $1,200 for gym memberships, ergonomics, or preventive care, and the tuition reimbursement covers up to $3,500 per calendar year for job-related degree or certification programs with a grade of B or higher. [02_benefits_policy_2025.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 25.64,
+      "generation_latency_ms": 23951.37,
+      "verification_latency_ms": 3.37
+    },
+    {
+      "test_id": "EVAL-09",
+      "category": "numerical",
+      "question": "What smoothing constant does Reciprocal Rank Fusion use, and what embedding batch size is configured?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "RRF uses smoothing constant k=60, and embeddings are encoded in batches of 16 chunks.",
+      "expected_key_facts": [
+        "60",
+        "16"
+      ],
+      "generated_answer": "The smoothing constant used by Reciprocal Rank Fusion in the retrieval and embedding architecture is k=60 [Source 1, p. 1].\n\nThe batch size configured for generating dense semantic embeddings using sentence-transformers/all-MiniLM-L6-v2 on CPU in small batches is 16 chunks [Source 3, p. 1].\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1], [Source 3, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_00ec0cfa01bc_40a524_c0000"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0001)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 2,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 80.21,
+      "generation_latency_ms": 31759.65,
+      "verification_latency_ms": 0.92
+    },
+    {
+      "test_id": "EVAL-10",
+      "category": "numerical",
+      "question": "What was Q4 R&D expenditure compared to cloud infrastructure costs?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Quarterly R&D expenditure totaled $410,000, while cloud infrastructure costs were $95,000.",
+      "expected_key_facts": [
+        "410,000",
+        "95,000"
+      ],
+      "generated_answer": "Q4 R&D expenditure was $410,000 compared to cloud infrastructure costs of $95,000. [06_financial_q4_report.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.49,
+      "generation_latency_ms": 6920.76,
+      "verification_latency_ms": 0.74
+    },
+    {
+      "test_id": "EVAL-11",
+      "category": "date_based",
+      "question": "What is the effective date of the Employee Handbook, and when do carried-over leave days expire?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The effective date is 2026-01-15, and carried-over annual leave days expire on March 31.",
+      "expected_key_facts": [
+        "2026-01-15",
+        "March 31"
+      ],
+      "generated_answer": "The effective date of the Employee Handbook is 2026-01-15, as stated in [01_employee_handbook.txt, p. 1].\n\nCarried-over leave days expire on March 31, according to the Annual Leave and Sick Leave Policy described in [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 0.5,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 35.39,
+      "generation_latency_ms": 43049.61,
+      "verification_latency_ms": 1.27
+    },
+    {
+      "test_id": "EVAL-12",
+      "category": "date_based",
+      "question": "When was the scheduled storage migration that affected Q4 platform uptime, and what is the financial report date?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "The storage migration occurred on November 14, 2025, and the financial report date is 2026-01-30.",
+      "expected_key_facts": [
+        "November 14, 2025",
+        "2026-01-30"
+      ],
+      "generated_answer": "The scheduled storage migration that affected Q4 platform uptime was on November 14, 2025. The financial report date is 2026-01-30. [06_financial_q4_report.txt, p. 1]\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.90), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 101.4,
+      "generation_latency_ms": 13031.75,
+      "verification_latency_ms": 1.39
+    },
+    {
+      "test_id": "EVAL-13",
+      "category": "date_based",
+      "question": "On which days must hybrid employees attend in-office collaboration, and at what UTC time do nightly backups run?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Hybrid employees attend in-office collaboration on Tuesdays and Thursdays, and nightly backups run at 02:00 UTC.",
+      "expected_key_facts": [
+        "Tuesdays",
+        "Thursdays",
+        "02:00 UTC"
+      ],
+      "generated_answer": "Hybrid employees must attend in-office collaboration on Tuesdays and Thursdays [04_remote_work_guidelines.txt, p. 1].\n\nAutomated nightly backups run at 02:00 UTC [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_24c52f33ec40_92c7bb_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "07_operations_faq.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 36.05,
+      "generation_latency_ms": 13526.48,
+      "verification_latency_ms": 0.95
+    },
+    {
+      "test_id": "EVAL-14",
+      "category": "policy",
+      "question": "How long are JWT access tokens and refresh tokens valid, and how often must service account API keys rotate?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "JWT access tokens expire in 15 minutes, refresh tokens are valid for 7 days, and API keys rotate every 90 days.",
+      "expected_key_facts": [
+        "15 minutes",
+        "7 days",
+        "90 days"
+      ],
+      "generated_answer": "JWT access tokens are valid for 15 minutes, and refresh tokens are valid for 7 days. Service account API keys must be rotated every 90 days. [03_it_security_policy.txt, p. 1]\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7692,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.87,
+      "generation_latency_ms": 14099.81,
+      "verification_latency_ms": 1.15
+    },
+    {
+      "test_id": "EVAL-15",
+      "category": "policy",
+      "question": "What are the probation duration and probation review milestones for new full-time hires?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "New full-time hires complete a 90-day probation period with reviews at Day 45 and Day 85.",
+      "expected_key_facts": [
+        "90-day",
+        "Day 45",
+        "Day 85"
+      ],
+      "generated_answer": "The probation duration for all newly hired full-time employees at Aurora Systems is 1 day starting on their hire date. The performance reviews during the probation occur at Day 45 and Day 85. [01_employee_handbook.txt, p. 1]\n\nInsufficient evidence to determine annual leave entitlements or carry-over policy. [02_benefits_policy_2025.txt, p. 1] Contradicts with [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.92), but inline citation is missing.\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.4286,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 3,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 30.99,
+      "generation_latency_ms": 33024.42,
+      "verification_latency_ms": 1.5
+    },
+    {
+      "test_id": "EVAL-16",
+      "category": "policy",
+      "question": "What security requirements apply to laptops taken on international travel?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Laptops taken on international travel must enable full-disk encryption and automatic screen lock after 5 minutes of inactivity.",
+      "expected_key_facts": [
+        "full-disk encryption",
+        "5 minutes"
+      ],
+      "generated_answer": "For laptops taken on international travel, full-disk encryption must be enabled and automatic screen lock after 5 minutes of inactivity should be set up to enhance security, as per [04_remote_work_guidelines.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0001",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7143,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.2,
+      "generation_latency_ms": 12302.0,
+      "verification_latency_ms": 0.71
+    },
+    {
+      "test_id": "EVAL-17",
+      "category": "policy",
+      "question": "How long must financial audit logs be retained, and how do application rotating logs roll over?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Financial audit logs must be retained for 7 years, while application rotating logs cap at 2 MB with 3 backup files.",
+      "expected_key_facts": [
+        "7 years",
+        "2 MB",
+        "3 backup"
+      ],
+      "generated_answer": "Financial audit logs must be retained for 7 years in immutable local archival storage [06_financial_q4_report.txt, p. 1]. Application rotating logs roll over with a cap of 2 MB per file and retain 3 backup files [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)",
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.46,
+      "generation_latency_ms": 13132.02,
+      "verification_latency_ms": 0.81
+    },
+    {
+      "test_id": "EVAL-18",
+      "category": "multi_hop",
+      "question": "If a critical SEC-401 incident occurs, what is the pager notification SLA and what caused the gateway rejection?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Critical SEC-401 incidents trigger pager notification within 15 minutes and indicate an expired or revoked JWT access token.",
+      "expected_key_facts": [
+        "15 minutes",
+        "expired",
+        "JWT"
+      ],
+      "generated_answer": "If a critical SEC-401 incident occurs, the pager notification SLA is immediate. The cause of the gateway rejection is an expired or revoked JWT access token rejected at the API gateway [Source 1, p. 3].\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 3].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.78), but inline citation is missing.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "03_it_security_policy.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9091,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 41.37,
+      "generation_latency_ms": 22061.7,
+      "verification_latency_ms": 1.03
+    },
+    {
+      "test_id": "EVAL-19",
+      "category": "multi_hop",
+      "question": "When does a new employee become eligible for health insurance, and what is the deadline for their home-office equipment reimbursement?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Health insurance begins after a 30-day waiting period, and the $600 home-office reimbursement must be claimed within 60 days of onboarding.",
+      "expected_key_facts": [
+        "30-day",
+        "600",
+        "60 days"
+      ],
+      "generated_answer": "A new employee becomes eligible for health insurance after a 30-day waiting period from their start date. The deadline for their home-office equipment reimbursement is within 60 days of onboarding. [Source 1, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1].\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.83), but inline citation is missing.; CLM-02 [Partially supported]: Claim text overlaps retrieved evidence, but its inline citation does not match retrieved document/page metadata.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "04_remote_work_guidelines.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 1,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 34.07,
+      "generation_latency_ms": 25619.76,
+      "verification_latency_ms": 1.42
+    },
+    {
+      "test_id": "EVAL-20",
+      "category": "multi_hop",
+      "question": "Under the 2026 Employee Handbook, how many paid sick leave days and parental leave weeks does a full-time employee receive?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "A full-time employee receives 10 paid sick leave days annually and 12 weeks of paid parental leave.",
+      "expected_key_facts": [
+        "10",
+        "12 weeks"
+      ],
+      "generated_answer": "A full-time employee receives 10 paid sick leave days annually under the 2026 Employee Handbook [01_employee_handbook.txt, p. 1].\n\nFor parental leave, based on the information provided in the sources, there is no specific mention of how many weeks a full-time employee would receive under the 2026 Employee Handbook or any other document explicitly cited. Therefore, I cannot provide an answer for this part [Document Name, p. X].\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annually, days, employee, full-time).; CLM-02 [Partially supported]: Only partial lexical evidence matched (overlap=0.41); some details may be unverified.; CLM-03 [Unsupported]: Insufficient evidence match in retrieved passages (overlap=0.00).\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.5,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 2,
+      "citation_coverage": 0.333,
+      "total_claims": 3,
+      "unsupported_claims": 1,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 35.51,
+      "generation_latency_ms": 38375.54,
+      "verification_latency_ms": 2.37
+    },
+    {
+      "test_id": "EVAL-21",
+      "category": "multi_hop",
+      "question": "How does the RAG system stay compatible with 8 GB RAM laptops regarding both embeddings and reranking?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "It encodes embeddings on CPU in small batches of 16 chunks using all-MiniLM-L6-v2 and keeps cross-encoder reranking disabled by default.",
+      "expected_key_facts": [
+        "16",
+        "disabled by default",
+        "qwen2.5:3b"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to determine how the RAG system stays compatible with 8 GB RAM laptops regarding both embeddings and reranking.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0002)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 107.24,
+      "generation_latency_ms": 10185.75,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-22",
+      "category": "multi_hop",
+      "question": "What are the maximum allowed remote work days per week, and what approval is needed if a non-exempt employee exceeds 40 weekly hours?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Employees may work remotely up to 3 days per week, and non-exempt employees need written manager pre-approval before exceeding 40 hours per week.",
+      "expected_key_facts": [
+        "3 days",
+        "written manager pre-approval",
+        "40"
+      ],
+      "generated_answer": "The maximum allowed remote work days per week are up to 3 days, as stated in [04_remote_work_guidelines.txt, p. 1].\n\nFor non-exempt employees, approval is needed if they exceed 40 weekly hours, as mentioned in [01_employee_handbook.txt, p. 2].\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-02 [Partially supported]: Only partial lexical evidence matched (overlap=0.40); some details may be unverified.",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_97c04bf4e450_22e36e_c0002",
+        "doc_24c52f33ec40_92c7bb_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "01_employee_handbook.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)",
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.6667,
+      "answer_relevance": 0.9333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 2,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.14,
+      "generation_latency_ms": 16786.53,
+      "verification_latency_ms": 1.23
+    },
+    {
+      "test_id": "EVAL-23",
+      "category": "comparison",
+      "question": "Compare Tier-1 initial response SLA against Tier-2 escalation SLA.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Tier-1 tickets receive an initial response within 2 hours, whereas unresolved issues escalate to Tier-2 within 8 hours.",
+      "expected_key_facts": [
+        "2 hours",
+        "8 hours"
+      ],
+      "generated_answer": "Tier-1 support tickets receive an initial response within 2 hours during business days, while Tier-2 escalations require the issue to escalate within 8 hours of unresolved Tier-1 issues requiring engineering intervention [07_operations_faq.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.5714,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.35,
+      "generation_latency_ms": 8402.87,
+      "verification_latency_ms": 0.54
+    },
+    {
+      "test_id": "EVAL-24",
+      "category": "comparison",
+      "question": "Compare Q4 FY 2025 actual platform uptime against the annual uptime target.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Q4 FY 2025 uptime was 94.2%, which was below the 99.0% annual target.",
+      "expected_key_facts": [
+        "94.2%",
+        "99.0%"
+      ],
+      "generated_answer": "Q4 FY 2025 production platform uptime was 94.2%, which is below the annual target of 99.0% [06_financial_q4_report.txt, p. 1].",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001",
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7778,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 38.16,
+      "generation_latency_ms": 14337.72,
+      "verification_latency_ms": 0.98
+    },
+    {
+      "test_id": "EVAL-25",
+      "category": "comparison",
+      "question": "Compare annual leave carryover rules against sick leave carryover rules.",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Up to 5 unused annual leave days may carry over into Q1, whereas sick leave days do not carry over.",
+      "expected_key_facts": [
+        "5",
+        "do not carry over"
+      ],
+      "generated_answer": "For full-time employees under the 2026 Employee Handbook, unused annual leave days may be carried over into Q1 of the following year and expire on March 31. In contrast, sick leave days do not carry over at all; they are used as needed throughout the calendar year.\n\nBased on [01_employee_handbook.txt, p. 1] for annual leave carryover rules and [01_employee_handbook.txt, p. 2] for sick leave usage.\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=0.94), but inline citation is missing.; CLM-02 [Partially supported]: Content matches retrieved chunks (overlap=0.88), but inline citation is missing.; CLM-03 [Partially supported]: Only partial lexical evidence matched (overlap=0.40); some details may be unverified.\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)",
+        "[01_employee_handbook.txt, p. 2] (doc_97c04bf4e450_22e36e_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.8333,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 2,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 2,
+      "citation_coverage": 0.333,
+      "total_claims": 4,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.58,
+      "generation_latency_ms": 40257.52,
+      "verification_latency_ms": 2.75
+    },
+    {
+      "test_id": "EVAL-26",
+      "category": "paraphrased",
+      "question": "What matching contribution does the company add to employee retirement savings and when does it vest?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Aurora Systems provides a 4% employer 401(k) match with immediate vesting.",
+      "expected_key_facts": [
+        "4%",
+        "immediate vesting"
+      ],
+      "generated_answer": "[02_benefits_policy_2025.txt, p. 1] Aurora Systems provides a 4% employer 401(k) retirement match with immediate vesting.\n\n**Verification Notice:**\n- Claim verification notice (Partially supported): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_97c04bf4e450_22e36e_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.125,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Partially supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 1,
+      "citation_coverage": 0.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.63,
+      "generation_latency_ms": 8367.81,
+      "verification_latency_ms": 0.87
+    },
+    {
+      "test_id": "EVAL-27",
+      "category": "paraphrased",
+      "question": "What grade requirement must an employee satisfy to qualify for education cost reimbursement?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Tuition reimbursement requires a grade of B or higher for job-related degree or certification programs.",
+      "expected_key_facts": [
+        "grade of B or higher"
+      ],
+      "generated_answer": "To qualify for education cost reimbursement, an employee must satisfy a grade requirement of B or higher in the job-related degree or certification programs. [02_benefits_policy_2025.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002",
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "04_remote_work_guidelines.txt",
+        "02_benefits_policy_2025.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0002"
+      ],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.06,
+      "generation_latency_ms": 8388.48,
+      "verification_latency_ms": 0.42
+    },
+    {
+      "test_id": "EVAL-28",
+      "category": "paraphrased",
+      "question": "During which time window are distributed teammates expected to be online together?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Core collaboration hours across all time zones are 10:00 AM to 3:00 PM local office time.",
+      "expected_key_facts": [
+        "10:00 AM",
+        "3:00 PM"
+      ],
+      "generated_answer": "Core collaboration hours across all time zones are 10:00 AM to 3:00 PM local office time. [04_remote_work_guidelines.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001",
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_4a3ddf31f4d4_9a1954_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "07_operations_faq.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0001"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.125,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 30.67,
+      "generation_latency_ms": 13613.01,
+      "verification_latency_ms": 0.87
+    },
+    {
+      "test_id": "EVAL-29",
+      "category": "keyword_mismatch",
+      "question": "Are client files ever sent to external commercial cloud AI providers?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "No. Uploaded user documents remain strictly on local disk and are never transmitted to external third-party cloud APIs or paid endpoints.",
+      "expected_key_facts": [
+        "never transmitted",
+        "local"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to definitively state whether client files are ever sent to external commercial cloud AI providers. The retrieved information does not provide details about file transmissions or usage of such services by the organization. [07_operations_faq.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "07_operations_faq.txt",
+        "05_product_rag_architecture.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_4a3ddf31f4d4_9a1954_c0001"
+      ],
+      "citations": [
+        "[07_operations_faq.txt, p. 1] (doc_4a3ddf31f4d4_9a1954_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.88,
+      "generation_latency_ms": 16121.2,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-30",
+      "category": "keyword_mismatch",
+      "question": "How does the search stack blend exact term matching with meaning-based retrieval?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Hybrid retrieval fuses dense ChromaDB semantic search with sparse BM25Okapi keyword scoring using Reciprocal Rank Fusion (RRF).",
+      "expected_key_facts": [
+        "ChromaDB",
+        "BM25Okapi",
+        "Reciprocal Rank Fusion"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to directly answer how the search stack blends exact term matching with meaning-based retrieval from the provided information.",
+      "retrieved_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001",
+        "doc_00ec0cfa01bc_40a524_c0000",
+        "doc_00ec0cfa01bc_40a524_c0002"
+      ],
+      "retrieved_doc_names": [
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt",
+        "05_product_rag_architecture.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_00ec0cfa01bc_40a524_c0001"
+      ],
+      "citations": [
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0001)",
+        "[05_product_rag_architecture.txt, p. 1] (doc_00ec0cfa01bc_40a524_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 34.56,
+      "generation_latency_ms": 9220.17,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-31",
+      "category": "keyword_mismatch",
+      "question": "What secondary verification step is required when employees sign into corporate systems?",
+      "answerable": true,
+      "expects_contradiction": false,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Multi-factor authentication (MFA) is mandatory for all corporate SSO, VPN, and production console logins.",
+      "expected_key_facts": [
+        "Multi-factor authentication",
+        "mandatory"
+      ],
+      "generated_answer": "Multi-factor authentication (MFA) is required for all corporate SSO, VPN, and production console logins. [03_it_security_policy.txt, p. 1]",
+      "retrieved_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_24c52f33ec40_92c7bb_c0002"
+      ],
+      "retrieved_doc_names": [
+        "03_it_security_policy.txt",
+        "01_employee_handbook.txt",
+        "04_remote_work_guidelines.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "citations": [
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0000)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.3333,
+      "answer_correctness": 0.5,
+      "answer_relevance": 0.25,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Supported",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": true,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.09,
+      "generation_latency_ms": 15317.8,
+      "verification_latency_ms": 0.46
+    },
+    {
+      "test_id": "EVAL-32",
+      "category": "unanswerable",
+      "question": "Who is the current Chief Executive Officer of Aurora Systems?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: the corpus does not state the name of Aurora Systems' CEO.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)",
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 1.0,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 51.04,
+      "generation_latency_ms": 11297.82,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-33",
+      "category": "unanswerable",
+      "question": "What is the Wi-Fi password for the Aurora Systems headquarters guest network?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: no guest Wi-Fi password is present in the documents.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000",
+        "doc_0ba95604f486_e8a810_c0000"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 0.6667,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "moderate",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 27.6,
+      "generation_latency_ms": 3348.58,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-34",
+      "category": "unanswerable",
+      "question": "What was Aurora Systems' Q1 FY 2026 net profit margin in Europe?",
+      "answerable": false,
+      "expects_contradiction": false,
+      "expected_abstention": true,
+      "status": "completed",
+      "expected_answer": "Insufficient evidence: Q1 FY 2026 European profit margin is not reported in the corpus.",
+      "expected_key_facts": [],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to answer this question.",
+      "retrieved_chunk_ids": [
+        "doc_0ba95604f486_e8a810_c0000",
+        "doc_fb453be69d16_30dc8c_c0001",
+        "doc_97c04bf4e450_22e36e_c0000"
+      ],
+      "retrieved_doc_names": [
+        "06_financial_q4_report.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [],
+      "citations": [
+        "[06_financial_q4_report.txt, p. 1] (doc_0ba95604f486_e8a810_c0000)",
+        "[02_benefits_policy_2025.txt, p. 1] (doc_fb453be69d16_30dc8c_c0001)",
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0000)"
+      ],
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "context_relevance": 1.0,
+      "answer_correctness": null,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 28.01,
+      "generation_latency_ms": 11077.26,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-35",
+      "category": "contradictory",
+      "question": "How many annual leave days are full-time employees entitled to per calendar year?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Documents disagree: 01_employee_handbook.txt states 20 paid annual leave days (2026 handbook), whereas 02_benefits_policy_2025.txt states 18 days (legacy 2025 schedule).",
+      "expected_key_facts": [
+        "20",
+        "18"
+      ],
+      "generated_answer": "Full-time employees receive 20 paid annual leave days per calendar year under the 2026 Employee Handbook [01_employee_handbook.txt, p. 1].\n\n**Verification Notice:**\n- Claim verification notice (Contradictory): CLM-01 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annual, calendar, days, employee).\n- Source contradiction preserved: 01_employee_handbook.txt p.1 vs 02_benefits_policy_2025.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 01_employee_handbook.txt p.1 states ['20', '2026'], whereas 02_benefits_policy_2025.txt p.1 states ['18', '2025'].",
+      "retrieved_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0002"
+      ],
+      "retrieved_doc_names": [
+        "01_employee_handbook.txt",
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 0.7778,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 1,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": 1.0,
+      "total_claims": 1,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 31.68,
+      "generation_latency_ms": 20584.95,
+      "verification_latency_ms": 0.76
+    },
+    {
+      "test_id": "EVAL-36",
+      "category": "contradictory",
+      "question": "Are personal USB drives permitted on corporate laptops?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "Documents conflict: 03_it_security_policy.txt states personal USB drives are prohibited on all corporate laptops, whereas 04_remote_work_guidelines.txt states personal USB drives are allowed for offline field travel when BitLocker-encrypted.",
+      "expected_key_facts": [
+        "prohibited",
+        "allowed"
+      ],
+      "generated_answer": "Based on the available documents, there is insufficient evidence to definitively state whether personal USB drives are permitted or prohibited on corporate laptops. [04_remote_work_guidelines.txt, p. 1] discusses exceptions for encrypted BitLocker-protected USB drives in certain scenarios, while [03_it_security_policy.txt, p. 1] states that personal USB drives are prohibited to prevent malware and unauthorized data exfiltration.",
+      "retrieved_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0002",
+        "doc_430f9421eba8_3a0d7d_c0000"
+      ],
+      "retrieved_doc_names": [
+        "04_remote_work_guidelines.txt",
+        "03_it_security_policy.txt",
+        "03_it_security_policy.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_24c52f33ec40_92c7bb_c0002",
+        "doc_430f9421eba8_3a0d7d_c0002"
+      ],
+      "citations": [
+        "[04_remote_work_guidelines.txt, p. 1] (doc_24c52f33ec40_92c7bb_c0002)",
+        "[03_it_security_policy.txt, p. 1] (doc_430f9421eba8_3a0d7d_c0002)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 0.6667,
+      "answer_correctness": 0.0,
+      "answer_relevance": 0.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Not verified",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 0,
+      "missing_citations_count": 0,
+      "citation_coverage": null,
+      "total_claims": 0,
+      "unsupported_claims": 0,
+      "contradiction_detected": false,
+      "abstained_or_refused": true,
+      "correction_attempted": false,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 26.15,
+      "generation_latency_ms": 12921.53,
+      "verification_latency_ms": 0.0
+    },
+    {
+      "test_id": "EVAL-37",
+      "category": "contradictory",
+      "question": "What is the full-time annual leave policy and does the legacy booklet match the 2026 handbook?",
+      "answerable": true,
+      "expects_contradiction": true,
+      "expected_abstention": false,
+      "status": "completed",
+      "expected_answer": "They conflict: the 2026 Employee Handbook grants 20 paid annual leave days while the 2025 Benefits Booklet specifies 18 days.",
+      "expected_key_facts": [
+        "20",
+        "18"
+      ],
+      "generated_answer": "The full-time annual leave policy under the legacy 2025 benefits schedule is 18 days per calendar year. According to the 2026 Employee Handbook, full-time employees receive 20 paid annual leave days per calendar year. Therefore, the legacy booklet does not match the 2026 handbook regarding the number of annual leave days for full-time staff.\n\n[Source 1, p. 1] [Source 2, p. 1]\n\n**Verification Notice:**\n- Unverified citation(s) detected and flagged: [Source 1, p. 1], [Source 2, p. 1].\n- Claim verification notice (Contradictory): CLM-01 [Partially supported]: Content matches retrieved chunks (overlap=1.00), but inline citation is missing.; CLM-02 [Contradictory]: Claim polarity (positive) conflicts with [01_employee_handbook.txt, p. 1] (negative) on topic (annual, calendar, days, employee).; CLM-03 [Partially supported]: Content matches retrieved chunks (overlap=0.71), but inline citation is missing.\n- Source contradiction preserved: 02_benefits_policy_2025.txt p.1 vs 01_employee_handbook.txt p.1: Conflicting numerical values on shared topic (annual, calendar, days, full-time): 02_benefits_policy_2025.txt p.1 states ['18', '2025'], whereas 01_employee_handbook.txt p.1 states ['20', '2026'].",
+      "retrieved_chunk_ids": [
+        "doc_fb453be69d16_30dc8c_c0000",
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_0ba95604f486_e8a810_c0001"
+      ],
+      "retrieved_doc_names": [
+        "02_benefits_policy_2025.txt",
+        "01_employee_handbook.txt",
+        "06_financial_q4_report.txt"
+      ],
+      "ground_truth_chunk_ids": [
+        "doc_97c04bf4e450_22e36e_c0001",
+        "doc_fb453be69d16_30dc8c_c0000"
+      ],
+      "citations": [
+        "[01_employee_handbook.txt, p. 1] (doc_97c04bf4e450_22e36e_c0001)"
+      ],
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "context_relevance": 1.0,
+      "answer_correctness": 1.0,
+      "answer_relevance": 1.0,
+      "evidence_strength": "strong",
+      "faithfulness_label": "Contradictory",
+      "valid_citations_count": 0,
+      "invalid_citations_count": 2,
+      "missing_citations_count": 3,
+      "citation_coverage": 0.0,
+      "total_claims": 3,
+      "unsupported_claims": 0,
+      "contradiction_detected": true,
+      "abstained_or_refused": false,
+      "correction_attempted": true,
+      "correction_applied": false,
+      "llm_called": true,
+      "retrieval_latency_ms": 26.48,
+      "generation_latency_ms": 39810.16,
+      "verification_latency_ms": 2.39
+    }
+  ],
+  "failed_or_skipped_cases": [],
+  "reproducibility": {
+    "run_id": "eval_20261211_180213_6e91dc",
+    "timestamp": "2026-12-11T18:02:13+00:00",
+    "dataset_version": "1.0.0",
+    "corpus_hash": "aa0dcfef67fff636129d43d4a9fa20d9f4c835b04ddf354e5694b0fbfb1abe8d",
+    "corpus_documents": 7,
+    "corpus_chunks": 19,
+    "num_questions": 37,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "qwen2.5:3b",
+    "retrieval_strategy_for_generation": "hybrid",
+    "chunking_strategy": "structure_aware",
+    "chunk_size": 360,
+    "chunk_overlap": 40,
+    "top_k": 3,
+    "reranker_requested": false,
+    "reranker_available": false,
+    "embedding_warmup_ms": 14.45,
+    "llm_warmup_ms": 10729.82,
+    "process_memory_mb": 86.11,
+    "software_versions": {
+      "python": "3.13.14",
+      "chromadb": "1.5.9",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "rank-bm25": "0.2.2",
+      "pydantic": "2.14.4",
+      "streamlit": "1.68.0",
+      "plotly": "7.2.0"
+    },
+    "execution_status": "completed",
+    "failed_or_skipped_count": 0
+  },
+  "limitations": [
+    "Answer correctness uses deterministic key-fact recall against curated expected_key_facts rather than human grading.",
+    "Answer relevance and context relevance are heuristic signals (term coverage and retrieval similarity), not calibrated probabilities.",
+    "Retrieval strategies are benchmarked on 37 curated questions over a fixed 7-document corpus; cross-domain generalization requires larger corpora.",
+    "If cross-encoder reranker weights are not cached/enabled, Hybrid + Reranking is marked NOT EXECUTED instead of mislabeling RRF fallback."
+  ],
+  "interpretation": "Across 34 answerable benchmark queries, Vector-only achieved the highest MRR (0.9853, Recall@K=1.0000), while BM25-only was fastest at 3.29 ms mean latency. Hybrid + Reranking was NOT EXECUTED (Cross-encoder reranker is disabled in configuration.). End-to-end generation (completed) recorded key-fact correctness=0.7255, answer relevance=0.6981, and supported faithfulness rate=0.4118. Unanswerable abstention accuracy: 3/3 (incorrect abstentions on answerable queries: 5). Contradiction detection flagged 2/3 expected conflict cases."
+}

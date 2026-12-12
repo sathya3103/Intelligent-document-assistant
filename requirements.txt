@@ -1,0 +1,28 @@
+# Phase 1-5 Verified Dependencies (Python 3.13.14, CPU-only Windows 11)
+# Frontend & Visualization
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+
+# Utilities & HTTP
+requests==2.34.2
+pydantic==2.14.4
+python-dotenv==1.2.4
+psutil==7.2.2
+pytest==9.2.0
+
+# Document Processing
+pymupdf==2.2
+pypdf==7.3.1
+python-docx==1.2.0
+
+# Retrieval
+rank-bm25==0.2.2
+
+# Embeddings & Vector Store
+chromadb==1.5.9
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.27.1
+scikit-learn==1.10.0
+numpy==2.5.5

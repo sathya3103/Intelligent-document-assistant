@@ -1,0 +1,10 @@
+# 1. Hybrid and Remote Work Guidelines
+
+Approved employees may work remotely up to 3 days per week, while attending in-office collaboration on Tuesdays and Thursdays.
+Core collaboration hours across all time zones are 10:00 AM to 3:00 PM local office time.
+Remote employees are eligible for a one-time $600 home-office equipment reimbursement within 60 days of onboarding.
+
+# 2. Field Travel Hardware Exception
+
+For offline field engineering deployments, personal USB drives are allowed on corporate laptops solely when encrypted with BitLocker and registered with IT Helpdesk.
+Laptops taken on international travel must enable full-disk encryption and automatic screen lock after 5 minutes of inactivity.

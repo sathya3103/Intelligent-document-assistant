@@ -1,0 +1,11 @@
+# 1. Authentication and Token Lifetimes
+
+All internal APIs require OAuth 2.0 with short-lived JWT access tokens expiring in 15 minutes and rotating refresh tokens valid for 7 days.
+Multi-factor authentication (MFA) is mandatory for all corporate SSO, VPN, and production console logins.
+Service account API keys must be rotated every 90 days.
+
+# 2. Endpoint Security and Removable Media
+
+Personal USB drives are prohibited on all corporate laptops to prevent malware and unauthorized data exfiltration.
+Endpoint incident code SEC-401 indicates an expired or revoked JWT access token rejected at the API gateway.
+Error code ERR-4092 indicates a stale vector index lock encountered during concurrent document deletion.

@@ -1,0 +1,6 @@
+label,strategy,use_mmr,status,precision_at_k,recall_at_k,mrr,hit_rate_at_k,context_relevance,avg_latency_ms,median_latency_ms,p95_latency_ms,cases_evaluated,reranker_available,not_executed_reason
+Vector-only,vector,False,executed,0.4608,1.0,0.9853,1.0,0.8529,13.49,13.67,15.69,34,False,
+BM25-only,bm25,False,executed,0.451,0.9853,0.9804,1.0,0.9216,2.22,2.08,2.93,34,False,
+Hybrid (RRF),hybrid,False,executed,0.4608,1.0,0.9853,1.0,0.7843,16.35,16.4,17.93,34,False,
+Hybrid + MMR,hybrid,True,executed,0.3824,0.8824,0.9853,1.0,0.6176,28.91,28.85,31.57,34,False,
+Hybrid + Reranking,hybrid_rerank,False,NOT EXECUTED,,,,,,,,,0,False,Cross-encoder reranker is disabled in configuration.

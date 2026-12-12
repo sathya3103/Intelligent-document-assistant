@@ -1,0 +1,10 @@
+# 1. Q4 Financial Performance Summary (FY 2025)
+
+Report Date: 2026-01-30.
+Aurora Systems recorded Q4 FY 2025 total revenue of $2,450,000, representing 18.5% year-over-year revenue growth compared to Q4 FY 2024.
+Quarterly R&D expenditure totaled $410,000, while cloud infrastructure costs were $95,000.
+
+# 2. Service Reliability and Audit Compliance
+
+Production platform uptime during Q4 FY 2025 reached 94.2%, slightly below the 99.0% annual target due to a scheduled storage migration on November 14, 2025.
+Financial audit logs and invoice records must be retained for 7 years in immutable local archival storage.
